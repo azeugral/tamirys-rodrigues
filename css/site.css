@@ -19,29 +19,26 @@ p{text-wrap:pretty}
 .topo nav a:hover{border-color:currentColor}
 .topo nav .ag{border:1px solid currentColor;padding:7px 18px}
 .mono{width:100%;height:auto}
-.hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:var(--noite);color:var(--creme)}
-.luzes{position:absolute;inset:-20%;background:radial-gradient(32% 40% at 50% 56%,rgba(150,132,170,.22),transparent 70%),radial-gradient(26% 30% at 30% 74%,rgba(165,6,28,.20),transparent 70%),radial-gradient(28% 34% at 74% 36%,rgba(170,180,210,.13),transparent 70%);animation:paira 14s ease-in-out infinite alternate;will-change:transform}
-@keyframes paira{from{transform:translate3d(-3%,1%,0)}to{transform:translate3d(3%,-2%,0) scale(1.08)}}
-.palco{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(clamp(60px,9svh,84px) + env(safe-area-inset-top)) 16px calc(clamp(18px,3.6svh,38px) + env(safe-area-inset-bottom))}
-.assin{flex:none;width:clamp(46px,7.4svh,82px);animation:sobe .8s var(--e) both}
-h1{flex:none;text-align:center;font-size:clamp(30px,min(5.4vw,8.4svh),92px);line-height:1;text-transform:uppercase;letter-spacing:.12em;margin:1.2svh -.12em 0 0;animation:sobe .85s var(--e) both}
-.vitrine{flex:1;min-height:0;width:100%;max-width:980px;container-type:size;display:flex;align-items:center;justify-content:center}
-.mao{--w:min(15.6cqw,27.4cqh);display:flex;align-items:flex-start;gap:calc(var(--w)*.2);height:calc(var(--w)*3.44)}
-.u{display:block;position:relative;width:var(--w);flex:none}
-.u1{width:calc(var(--w)*.9);margin-top:calc(var(--w)*.46)}.u2{width:calc(var(--w)*.93);margin-top:calc(var(--w)*.14)}.u4{width:calc(var(--w)*.94);margin-top:calc(var(--w)*.17)}.u5{width:calc(var(--w)*.8);margin-top:calc(var(--w)*.58)}
-.corpo{display:block;position:relative;aspect-ratio:1/3;animation:chega .9s calc(var(--i)*.07s) var(--e) both}
-.corpo img,.corpo i{position:absolute;inset:0;width:100%;height:100%}
-@keyframes chega{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.cor{clip-path:inset(100% 0 0 0 round 50% 50% 0 0/14% 14% 0 0);animation:pinta .85s calc(.4s + var(--i)*.15s) cubic-bezier(.55,.05,.25,1) forwards}
-@keyframes pinta{to{clip-path:inset(0 0 0 0 round 0% 0% 0 0/0% 0% 0 0)}}
-.corpo i{-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%) 140% 0/300% 100% no-repeat;animation:linha 6s calc(2.2s + var(--i)*.13s) var(--e) infinite}
-@keyframes linha{0%{background-position:140% 0}30%,100%{background-position:-40% 0}}
-.chao{position:absolute;left:0;top:100%;width:100%;transform:scaleY(-1);margin-top:2%;opacity:0;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.34),transparent 16%);mask-image:linear-gradient(to top,rgba(0,0,0,.34),transparent 16%);pointer-events:none;animation:surge 1s 1.4s var(--e) forwards}
-@keyframes surge{to{opacity:1}}
-.pe{flex:none;text-align:center;animation:sobe .9s var(--e) both}
-.pe p{font-size:clamp(14px,1.4vw,17px);line-height:1.5;letter-spacing:.06em;margin-bottom:clamp(10px,2svh,18px);color:#cdc8cf}
+.hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:var(--bg-h);color:var(--ink)}
+.tinta{position:absolute;inset:0;pointer-events:none;opacity:0}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 42%,rgba(255,255,255,.10),transparent 70%)}
+.palco{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(clamp(72px,11svh,108px) + env(safe-area-inset-top)) 16px calc(clamp(16px,3.4svh,36px) + env(safe-area-inset-bottom))}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.assinatura{flex:1;min-height:0;width:100%;display:flex;justify-content:center;animation:sobe .9s var(--e) both}
+.assinatura svg{height:100%;width:auto;max-width:92%;overflow:visible}
+.f{opacity:0;transition:opacity .8s var(--e)}.f.on{opacity:1}
+.nome{flex:none;width:min(88vw,66svh,620px);margin-top:clamp(12px,2.6svh,30px);animation:sobe .9s .08s var(--e) both}
+.nome svg{width:100%;height:auto}
+.pe{flex:none;text-align:center;animation:sobe .9s .12s var(--e) both}
+.pe p{font-size:clamp(14px,1.4vw,17px);line-height:1.5;letter-spacing:.06em;margin-top:clamp(8px,1.4svh,14px)}
+.cartela{display:flex;justify-content:center;gap:4px;margin:clamp(6px,1.4svh,14px) 0}
+.cartela button{width:36px;height:30px;padding:8px 5px;border:0;background:none;cursor:pointer;color:inherit}
+.cartela button::before{content:"";display:block;width:100%;height:100%;background:var(--c);box-shadow:0 0 0 1px currentColor;transition:transform .3s var(--e)}
+.cartela button[aria-pressed=true]::before{transform:scale(1.3,1.6)}
 @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .botoes{display:flex;gap:12px;justify-content:center}
+.hero .bt.luz{background:var(--ink);border-color:var(--ink);color:var(--bg-h)}
+.topo:not(.rolou){color:var(--ink-topo,#f6f0ee)}
 .bt{display:inline-block;font:500 15px/1 Jost,sans-serif;letter-spacing:.04em;text-decoration:none;color:inherit;background:transparent;border:1px solid currentColor;padding:16px 24px;cursor:pointer;white-space:nowrap;transition:background .3s var(--e),color .3s var(--e),transform .3s var(--e)}
 .bt:hover{transform:translateY(-2px)}.bt:active{transform:translateY(0)}
 .bt.luz{background:var(--creme);border-color:var(--creme);color:var(--noite)}
@@ -93,7 +90,7 @@ fieldset{border:0;text-align:center}legend{width:100%;text-align:center;margin-b
 .erro{color:#8c1c1c;text-align:center;margin-top:-12px}
 footer{text-align:center;padding:clamp(80px,10vw,130px) 16px 36px}
 .logo{display:flex;flex-direction:column;align-items:center}
-.logo .mono{width:96px;margin-bottom:12px}
+.logo .cheia{width:min(340px,80%);height:auto}
 .logo b{font-size:clamp(24px,3.6vw,38px);text-transform:uppercase;letter-spacing:.08em}
 .curva{width:min(360px,80%);margin:2px 0 8px}
 .logo small{font-size:12px;letter-spacing:.26em;text-transform:uppercase}
@@ -105,7 +102,6 @@ footer p{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-
 .luzbox img{max-height:66svh;object-fit:contain}
 .luzbox p{margin:10px 0}
 .fechar{display:block;margin:0 0 10px auto;background:none;border:0;color:inherit;font:400 14px Jost,sans-serif;cursor:pointer}
-@media (max-width:760px){h1{font-size:clamp(28px,min(11.4vw,6.6svh),64px);letter-spacing:.08em}h1 span{display:block}.mao{--w:min(18.4cqw,23.4cqh);gap:calc(var(--w)*.11);height:calc(var(--w)*4.18)}.corpo{aspect-ratio:10/36.5}}
 @media (max-width:760px){
   .topo{padding:10px 14px}.topo nav{gap:13px;font-size:14px}.topo nav a:not(.ag){display:none}.topo nav .ag{margin-left:auto}
   .topo nav a[href="#trabalhos"],.topo nav a[href="#jornada"]{display:block}
@@ -117,8 +113,8 @@ footer p{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-
   .tres{grid-template-columns:1fr 1fr}.tres>:first-child{grid-column:1/-1;width:66%;justify-self:center}
 }
 @media (max-width:380px){.bt{padding:15px 14px;font-size:14px}.botoes{gap:8px}}
-@media (orientation:landscape) and (max-height:520px){.assin,.pe p,.chao{display:none}.hero{min-height:340px}.palco{padding:68px 16px 8px}h1{font-size:30px;margin-top:0}h1 span{display:inline}.bt{padding:12px 20px}}
-@media (prefers-reduced-motion:reduce){.cor{clip-path:none!important}.chao{opacity:1!important}.corpo i{display:none}*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+@media (orientation:landscape) and (max-height:520px){.pe p,.cartela{display:none}.hero{min-height:340px}.palco{padding:62px 16px 8px}.nome{width:240px;margin:6px 0 8px}.bt{padding:12px 20px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* fundo vivo LRGZ: textura de tinta que deriva devagar + luz de cor + grão animado.
    Definir no :root  --fv-a (rgb da cor forte) e --fv-b (rgb de uma luz fria/neutra).
@@ -141,5 +137,4 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 
 body::after{opacity:.05}
 .hero{z-index:0}
-.marca .mono path{stroke-width:10}.assin .mono path{stroke-width:7}
-@media (min-width:761px) and (orientation:portrait){h1{font-size:min(9vw,7.4svh);letter-spacing:.08em}h1 span{display:block}}
+.barra{animation:risca 1.1s var(--e) both}@keyframes risca{from{transform:translateX(-3000px)}to{transform:none}}
