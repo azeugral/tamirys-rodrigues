@@ -129,3 +129,38 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 
 body::after{opacity:.05}
 .hero{z-index:0}
+
+/* adornos, no metodo do Terracota Head Spa: simbolo apagado, filete com losango, linha interna, pinos nas molduras */
+main,.hero{overflow:clip}
+footer{overflow:clip}
+.grade,.etapas,.tres{row-gap:clamp(20px,2vw,26px)}
+.sec,.hero,footer{position:relative}
+.sec>:not(.arte):not(.quadro),.hero>:not(.arte):not(.quadro),footer>:not(.quadro){position:relative;z-index:1}
+.arte{position:absolute;z-index:0;width:min(640px,86vw);aspect-ratio:820/489;background:var(--tinta);opacity:.05;pointer-events:none;-webkit-mask:url(../img/mono.svg) center/contain no-repeat;mask:url(../img/mono.svg) center/contain no-repeat}
+.sec>.arte{top:clamp(30px,5vw,60px)}
+.arte.d{right:calc(50% - 50vw - 90px);transform:rotate(-8deg)}
+.arte.e{left:calc(50% - 50vw - 90px);transform:rotate(8deg)}
+.escura>.arte{background:var(--creme);opacity:.06;top:8%}
+.escura>.arte.d{right:-60px}
+.hero>.arte{left:50%;top:50%;width:min(150vh,104vw);transform:translate(-50%,-50%);opacity:.035}
+.filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px;color:rgba(20,18,21,.45)}
+.filete::before,.filete::after{content:"";width:62px;height:1px;background:currentColor}
+.filete i{flex:none;width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.escura .filete{color:rgba(247,245,246,.5);margin-top:clamp(64px,8vw,104px)}
+.escura .filete+h2{margin-top:0;padding-top:0}
+.quadro{position:absolute;inset:14px;z-index:0;pointer-events:none;border:1px solid var(--linha)}
+.quadro::after{content:"";position:absolute;inset:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") left top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") right top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") left bottom no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") right bottom no-repeat}
+.hero>.quadro{top:68px}
+.hero{padding-top:calc(clamp(88px,12.5svh,126px) + env(safe-area-inset-top));padding-bottom:calc(clamp(30px,5svh,56px) + env(safe-area-inset-bottom))}
+.escura>.quadro{border-color:rgba(247,245,246,.2)}
+.escura>.quadro::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E")}
+footer>.quadro{inset:24px 14px 14px}
+.mold::before,.faixa figure::before{content:"";position:absolute;z-index:1;left:50%;top:-6px;bottom:-6px;width:11px;margin-left:-5.5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") bottom no-repeat}
+.escura .mold::before,.luzbox .mold::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E")}
+.bt{outline:1px solid var(--linha);outline-offset:3px}
+.escura .bt{outline-color:rgba(247,245,246,.3)}
+.botoes{gap:18px}
+.bt:focus-visible{outline:2px solid var(--cereja)}
+@media (max-width:760px){.quadro{inset:8px}.hero>.quadro{top:58px}footer>.quadro{inset:20px 8px 8px}.arte.d{right:calc(50% - 50vw - 130px)}.arte.e{left:calc(50% - 50vw - 130px)}.hero>.arte{width:150vw}}
+@media (orientation:landscape) and (max-height:520px){.hero{padding-top:62px;padding-bottom:20px}.hero>.quadro{top:56px;inset:56px 8px 8px}}
+@media (orientation:portrait) and (max-width:980px){.faixa{row-gap:18px}.faixa figure{width:min((100cqw - 10px)/2,(100cqh - 18px)/2)}}
