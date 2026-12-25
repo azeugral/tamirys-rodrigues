@@ -1,10 +1,5 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* espelho: troca a mao a cada 3,4 s com um reflexo passando */
-const fotos=$$('.espelho .f'),brilho=$('.brilho');let at=0,visivel=true;
-new IntersectionObserver(([e])=>visivel=e.isIntersecting).observe($('.hero'));
-if(!calmo)setInterval(()=>{if(!visivel||document.hidden)return;fotos[at].classList.remove('on');at=(at+1)%fotos.length;fotos[at].classList.add('on');
-  brilho.animate([{transform:'translateX(0) skewX(-14deg)'},{transform:'translateX(1400px) skewX(-14deg)'}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'});},3400);
 /* marca entra so quando o nome sai da tela */
 new IntersectionObserver(([e])=>$('.topo').classList.toggle('rolou',!e.isIntersecting),{rootMargin:'-60px 0px 0px'}).observe($('h1 span'));
 /* galeria */
