@@ -130,37 +130,66 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 body::after{opacity:.05}
 .hero{z-index:0}
 
-/* adornos, no metodo do Terracota Head Spa: simbolo apagado, filete com losango, linha interna, pinos nas molduras */
-main,.hero{overflow:clip}
-footer{overflow:clip}
-.grade,.etapas,.tres{row-gap:clamp(20px,2vw,26px)}
+/* adornos copiados do CSS do Terracota Head Spa */
+@font-face{font-family:"Mrs Saint Delafield";src:url(../fonts/mrs-saint-delafield.woff2) format("woff2");font-display:swap}
+:root{--fundo:#f4f2f2}
+main,.hero,footer{overflow:clip}
 .sec,.hero,footer{position:relative}
-.sec>:not(.arte):not(.quadro),.hero>:not(.arte):not(.quadro),footer>:not(.quadro){position:relative;z-index:1}
-.arte{position:absolute;z-index:0;width:min(640px,86vw);aspect-ratio:820/489;background:var(--tinta);opacity:.05;pointer-events:none;-webkit-mask:url(../img/mono.svg) center/contain no-repeat;mask:url(../img/mono.svg) center/contain no-repeat}
-.sec>.arte{top:clamp(30px,5vw,60px)}
-.arte.d{right:calc(50% - 50vw - 90px);transform:rotate(-8deg)}
-.arte.e{left:calc(50% - 50vw - 90px);transform:rotate(8deg)}
-.escura>.arte{background:var(--creme);opacity:.06;top:8%}
-.escura>.arte.d{right:-60px}
-.hero>.arte{left:50%;top:50%;width:min(150vh,104vw);transform:translate(-50%,-50%);opacity:.035}
-.filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px;color:rgba(20,18,21,.45)}
-.filete::before,.filete::after{content:"";width:62px;height:1px;background:currentColor}
+.sec>:not(.arte):not(.quadro):not(.ramo),.hero>:not(.arte):not(.quadro),footer>:not(.quadro):not(.ramo){position:relative;z-index:1}
+.escura{--fundo:#1d1b1e;--linha:rgba(247,245,246,.24)}
+footer{background:#141215;color:var(--creme);--fundo:#141215;--linha:rgba(247,245,246,.24);--meio:#b9b4bc;margin-top:clamp(80px,10vw,130px)}
+
+.arte{position:absolute;z-index:0;left:50%;top:clamp(26px,4.5vw,56px);width:min(600px,88vw);aspect-ratio:820/489;transform:translateX(-50%);background:var(--tinta);opacity:.06;pointer-events:none;-webkit-mask:url(../img/mono.svg) center/contain no-repeat;mask:url(../img/mono.svg) center/contain no-repeat}
+.escura>.arte{background:var(--creme)}
+.hero>.arte{top:50%;width:min(128vh,96vw);transform:translate(-50%,-47%);opacity:.05}
+
+.ramo{position:absolute;z-index:0;display:block;width:min(64vw,720px);aspect-ratio:1400/956;background:var(--cereja);opacity:.085;-webkit-mask:url(../img/ramo.webp) center/contain no-repeat;mask:url(../img/ramo.webp) center/contain no-repeat;pointer-events:none}
+.ramo-d{right:calc(50% - 50vw - 3vw);top:-2%;transform:scaleX(-1) rotate(-8deg)}
+.ramo-e{left:calc(50% - 50vw - 3vw);top:-2%;transform:rotate(-8deg)}
+footer>.ramo{background:var(--creme);opacity:.07;top:auto;bottom:-8%;width:min(58vw,640px)}
+footer>.ramo-e{left:-3%;transform:scaleY(-1) rotate(-6deg)}
+footer>.ramo-d{right:-3%;transform:scale(-1,-1) rotate(-6deg)}
+
+.filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;color:rgba(20,18,21,.34)}
+.filete::before,.filete::after{content:"";width:58px;height:1px;background:currentColor}
 .filete i{flex:none;width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
-.escura .filete{color:rgba(247,245,246,.5);margin-top:clamp(64px,8vw,104px)}
-.escura .filete+h2{margin-top:0;padding-top:0}
+.escura .filete,footer .filete{color:rgba(247,245,246,.4)}
+.escura .filete{margin-top:clamp(64px,8vw,104px)}
+
+.script{text-align:center;font:400 clamp(4rem,9vw,6.6rem)/.8 "Mrs Saint Delafield",cursive;color:var(--cereja);opacity:.32;margin-bottom:-.3em;white-space:nowrap;pointer-events:none;user-select:none}
+.escura .script{color:var(--creme);opacity:.34;padding-top:0}
+.script+h2{margin-top:0}
+
+.mold,.faixa figure{--p:9px;position:relative;padding:9px;background:transparent;border:1px solid var(--linha)}
+.mold::after,.faixa figure::after{content:none}
+.mold::before,.faixa figure::before{content:"";position:absolute;z-index:1;left:50%;top:-6px;bottom:-6px;width:11px;margin-left:-5.5px;pointer-events:none;background:var(--pino) top no-repeat,var(--pino) bottom no-repeat}
+:root{--pino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 .8L10.2 5.5 5.5 10.2 .8 5.5Z' fill='%23f4f2f2' stroke='%23b9b5ba'/%3E%3C/svg%3E")}
+.escura,.luzbox,footer{--pino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 .8L10.2 5.5 5.5 10.2 .8 5.5Z' fill='%231d1b1e' stroke='%235d5961'/%3E%3C/svg%3E")}
+.grade,.etapas,.tres{row-gap:clamp(20px,2vw,26px)}
+
 .quadro{position:absolute;inset:14px;z-index:0;pointer-events:none;border:1px solid var(--linha)}
-.quadro::after{content:"";position:absolute;inset:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") left top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") right top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") left bottom no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") right bottom no-repeat}
-.hero>.quadro{top:68px}
-.hero{padding-top:calc(clamp(88px,12.5svh,126px) + env(safe-area-inset-top));padding-bottom:calc(clamp(30px,5svh,56px) + env(safe-area-inset-bottom))}
-.escura>.quadro{border-color:rgba(247,245,246,.2)}
-.escura>.quadro::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E")}
-footer>.quadro{inset:24px 14px 14px}
-.mold::before,.faixa figure::before{content:"";position:absolute;z-index:1;left:50%;top:-6px;bottom:-6px;width:11px;margin-left:-5.5px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") top no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23f6f5f4' stroke='%238d868f'/%3E%3C/svg%3E") bottom no-repeat}
-.escura .mold::before,.luzbox .mold::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 1L10 5.5 5.5 10 1 5.5Z' fill='%23151316' stroke='%238d868f'/%3E%3C/svg%3E")}
-.bt{outline:1px solid var(--linha);outline-offset:3px}
-.escura .bt{outline-color:rgba(247,245,246,.3)}
-.botoes{gap:18px}
-.bt:focus-visible{outline:2px solid var(--cereja)}
-@media (max-width:760px){.quadro{inset:8px}.hero>.quadro{top:58px}footer>.quadro{inset:20px 8px 8px}.arte.d{right:calc(50% - 50vw - 130px)}.arte.e{left:calc(50% - 50vw - 130px)}.hero>.arte{width:150vw}}
-@media (orientation:landscape) and (max-height:520px){.hero{padding-top:62px;padding-bottom:20px}.hero>.quadro{top:56px;inset:56px 8px 8px}}
-@media (orientation:portrait) and (max-width:980px){.faixa{row-gap:18px}.faixa figure{width:min((100cqw - 10px)/2,(100cqh - 18px)/2)}}
+.quadro::after{content:"";position:absolute;inset:-6px;background:var(--pino) left top no-repeat,var(--pino) right top no-repeat,var(--pino) left bottom no-repeat,var(--pino) right bottom no-repeat}
+.hero>.quadro{top:76px}
+.hero{padding-top:calc(clamp(94px,13svh,132px) + env(safe-area-inset-top));padding-bottom:calc(clamp(30px,5svh,56px) + env(safe-area-inset-bottom))}
+footer{padding-top:clamp(70px,9vw,110px);padding-bottom:60px}
+
+.quatro{gap:14px;border:0}
+.quatro>*{position:relative;border:1px solid var(--linha)}
+.quatro>*::before{content:"";position:absolute;inset:6px;border:1px solid rgba(20,18,21,.09);pointer-events:none;transition:inset .4s var(--e),border-color .4s var(--e)}
+.quatro>*:hover::before{inset:9px;border-color:var(--linha)}
+
+.bt,.topo nav .ag{position:relative;isolation:isolate}
+.bt::after,.topo nav .ag::after{content:"";position:absolute;inset:3px;border:1px solid currentColor;opacity:.32;pointer-events:none;transition:inset .35s var(--e),opacity .35s var(--e)}
+.bt:hover::after,.topo nav .ag:hover::after{inset:5px;opacity:.5}
+.topo nav a.ag:hover{border-color:currentColor}
+footer .cheia{color:var(--creme)}
+
+@media (max-width:760px){
+  .quadro{inset:10px}.hero>.quadro{inset:66px 10px 10px}
+  .mold,.faixa figure{padding:6px}
+  .quatro{gap:10px}
+  .ramo{width:118vw;opacity:.07}.ramo-d{right:-34%}.ramo-e{left:-34%}
+  footer>.ramo{width:110vw}
+}
+@media (orientation:portrait) and (max-width:980px){.faixa{row-gap:18px}.faixa figure{width:min((100cqw - 10px)/2,(100cqh - 18px)/2)}.hero>.arte{width:140vw}}
+@media (orientation:landscape) and (max-height:520px){.hero{padding-top:64px;padding-bottom:20px}.hero>.quadro{inset:58px 8px 8px}}
